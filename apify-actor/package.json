@@ -1,0 +1,19 @@
+{
+  "name": "apify-screenshot",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bulk website screenshot Actor — full-page or viewport, multi-device, cookie banners hidden",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "playwright": "*"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

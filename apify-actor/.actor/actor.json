@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "name": "screenshot",
+  "title": "Website Screenshot — bulk full-page captures, multi-device",
+  "description": "Capture full-page or viewport screenshots of any list of URLs. Desktop, laptop, tablet and mobile presets or a custom viewport, PNG or JPEG, dark mode, with cookie banners hidden and ad/tracker requests blocked so captures are clean and repeatable.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "js-playwright-chrome"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Screenshots",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["url", "ok", "statusCode", "title", "device", "format", "bytes", "screenshotUrl", "loadTimeMs"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "url": { "label": "URL", "format": "link" },
+              "ok": { "label": "OK", "format": "boolean" },
+              "statusCode": { "label": "HTTP", "format": "number" },
+              "title": { "label": "Page title", "format": "text" },
+              "device": { "label": "Device", "format": "text" },
+              "format": { "label": "Format", "format": "text" },
+              "bytes": { "label": "Bytes", "format": "number" },
+              "screenshotUrl": { "label": "Image", "format": "link" },
+              "loadTimeMs": { "label": "Load (ms)", "format": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

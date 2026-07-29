@@ -1,0 +1,112 @@
+{
+  "title": "Website Screenshot input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs",
+      "type": "array",
+      "description": "Pages to capture. A bare domain is accepted and https:// is assumed. Wire this to a crawler Actor to screenshot a whole site.",
+      "editor": "stringList",
+      "prefill": ["https://apify.com", "example.com"]
+    },
+    "device": {
+      "title": "Device preset",
+      "type": "string",
+      "description": "Sets viewport size, pixel density and touch emulation. Override the size with the two fields below if you need something specific.",
+      "editor": "select",
+      "default": "desktop",
+      "enum": ["desktop", "laptop", "tablet", "mobile"],
+      "enumTitles": ["Desktop 1920x1080", "Laptop 1366x768", "Tablet 768x1024 (2x)", "Mobile 390x844 (3x)"]
+    },
+    "viewportWidth": {
+      "title": "Custom viewport width",
+      "type": "integer",
+      "description": "Overrides the preset width. Leave empty to use the device preset.",
+      "minimum": 200,
+      "maximum": 3840
+    },
+    "viewportHeight": {
+      "title": "Custom viewport height",
+      "type": "integer",
+      "description": "Overrides the preset height. Ignored when Full page is on, except as the initial window size.",
+      "minimum": 200,
+      "maximum": 4320
+    },
+    "fullPage": {
+      "title": "Capture full page",
+      "type": "boolean",
+      "description": "Scroll and capture the entire document height rather than just the visible viewport.",
+      "default": true
+    },
+    "format": {
+      "title": "Image format",
+      "type": "string",
+      "description": "PNG is lossless and larger. JPEG is smaller and takes a quality setting.",
+      "editor": "select",
+      "default": "png",
+      "enum": ["png", "jpeg"],
+      "enumTitles": ["PNG", "JPEG"]
+    },
+    "quality": {
+      "title": "JPEG quality",
+      "type": "integer",
+      "description": "1-100. Only applies when the format is JPEG.",
+      "default": 80,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "waitUntil": {
+      "title": "Wait until",
+      "type": "string",
+      "description": "How long to wait before capturing. 'networkidle' gives the most complete render; 'load' is faster on heavy pages that never go idle.",
+      "editor": "select",
+      "default": "networkidle",
+      "enum": ["load", "domcontentloaded", "networkidle", "commit"],
+      "enumTitles": ["load", "domcontentloaded", "networkidle (recommended)", "commit (fastest)"]
+    },
+    "waitExtraMs": {
+      "title": "Extra wait (ms)",
+      "type": "integer",
+      "description": "Additional pause after the wait condition, for late animations or lazy-loaded images.",
+      "default": 500,
+      "minimum": 0,
+      "maximum": 30000,
+      "unit": "ms"
+    },
+    "timeoutMs": {
+      "title": "Navigation timeout (ms)",
+      "type": "integer",
+      "description": "Per-URL navigation timeout. Pages exceeding it are recorded as failed rather than stalling the run.",
+      "default": 45000,
+      "minimum": 5000,
+      "maximum": 180000,
+      "unit": "ms"
+    },
+    "hideCookieBanners": {
+      "title": "Hide cookie banners",
+      "type": "boolean",
+      "description": "Inject CSS that hides common consent dialogs (OneTrust, Cookiebot and similar) and disables animations, so captures are clean and repeatable.",
+      "default": true
+    },
+    "blockAds": {
+      "title": "Block ad requests",
+      "type": "boolean",
+      "description": "Abort requests to common ad networks. Speeds up capture and removes layout shift.",
+      "default": true
+    },
+    "blockTrackers": {
+      "title": "Block tracker requests",
+      "type": "boolean",
+      "description": "Abort requests to analytics and session-recording providers.",
+      "default": true
+    },
+    "darkMode": {
+      "title": "Dark mode",
+      "type": "boolean",
+      "description": "Emulate prefers-color-scheme: dark.",
+      "default": false
+    }
+  },
+  "required": ["urls"]
+}
